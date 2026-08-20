@@ -1,0 +1,714 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Computer Science Notice Board</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body> 
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+<nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <div class="brand">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            Computer Science Notice Board
+        </div>
+        <div class="sub">Departmental Digital Ledger</div>
+    </div>
+
+    <div class="sidebar-nav" id="sidebarNav">
+    </div>
+
+    <div class="sidebar-footer">
+        <div class="user-info" id="sidebarUserInfo">
+            <img src="assets/images/image.png" alt="User" id="userAvatar">
+            <div>
+                <div class="name" id="userName">Guest</div>
+                <div class="role" id="userRole">Public View</div>
+            </div>
+        </div>
+        <button class="logout-btn" id="logoutBtn" onclick="logout()" style="display:none;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+            Logout
+        </button>
+        <button class="logout-btn" id="loginBtnSidebar" onclick="openLogin('student')" style="display:flex;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>
+            Sign In
+        </button>
+    </div>
+</nav>
+ 
+<div class="main-content" id="mainContent">
+    <section class="view" id="view-login">
+        <div class="login-container">
+            <div class="login-box">
+                <div class="logo">
+                    <h1>📚 CS Idah Notice</h1>
+                    <p>Departmental Digital Notice Board</p>
+                </div>
+
+                <div class="login-role-copy">
+                    <h2 id="loginRoleTitle">Student Login</h2>
+                    <p id="loginRoleDescription">Sign in with your student ID to view your dashboard.</p>
+                </div>
+
+                <div class="role-tabs">
+                    <button class="active" data-role="student" onclick="setRole('student', this)">Student</button>
+                    <button data-role="staff" onclick="setRole('staff', this)">Staff</button>
+                    <button data-role="parent" onclick="setRole('parent', this)">Parent</button>
+                    <button data-role="public" onclick="setRole('public', this)">Public</button>
+                </div>
+
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group" id="loginIdGroup">
+                        <label for="loginId" id="loginIdLabel">Student ID</label>
+                        <input type="text" id="loginId" placeholder="Enter your Student ID" value="CS/24/0187">
+                    </div>
+                    <div class="form-group" id="loginPasswordGroup">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" placeholder="Enter your password" value="password123">
+                    </div>
+                    <div id="loginError" class="error-msg"></div>
+                    <button type="submit" class="btn-login" id="loginBtn">Sign In</button>
+                </form>
+
+                <div class="demo-hint">
+                    <strong>Demo Credentials:</strong><br>
+                    Student: <code>CS/24/0187</code> / <code>password123</code><br>
+                    Staff: <code>STAFF/001</code> / <code>admin123</code><br>
+                    Parent: <code>PARENT/001</code> / <code>parent123</code><br>
+                    Public: Click "Public" tab then "Sign In"
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="view active" id="view-public">
+        <div class="topbar">
+            <button class="hamburger" onclick="toggleSidebar()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+            </button>
+            <div class="topbar-title">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                Public Dashboard
+            </div>
+            <div class="topbar-icons">
+                <span style="font-size:12px;color:var(--on-surface-variant);">👋 Welcome, Guest</span>
+            </div>
+        </div>
+
+        <div class="section-pad" style="background:var(--surface-container);border-radius:var(--r-lg);margin:16px var(--gutter-mobile);padding:20px;">
+            <h2 style="font-size:18px;font-weight:700;color:var(--primary);margin-bottom:4px;">Welcome to CS Idah Notice Board</h2>
+            <p style="font-size:14px;color:var(--on-surface-variant);">Stay informed with the latest announcements, events, and updates from the Department of Computer Science.</p>
+            <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+                <button class="btn btn-primary" onclick="openLogin('student')" style="flex:0 1 auto;padding:8px 20px;">Student Login</button>
+                <button class="btn btn-outline" onclick="openLogin('staff')" style="flex:0 1 auto;padding:8px 20px;">Staff Login</button>
+                <button class="btn btn-outline" onclick="openLogin('parent')" style="flex:0 1 auto;padding:8px 20px;">Parent Login</button>
+                <button class="btn btn-outline" onclick="switchTab('view-contact')" style="flex:0 1 auto;padding:8px 20px;">Contact Us</button>
+            </div>
+        </div>
+
+        <div class="section-pad">
+            <div class="row-between" style="margin-top:6px;">
+                <h2 class="headline-sm" style="font-size:20px;font-weight:800;color:var(--primary);">Latest Announcements</h2>
+                <div style="display:flex;gap:6px;">
+                    <button class="icon-btn" style="border:2px solid var(--outline-variant);width:34px;height:34px;" onclick="shiftHero(-1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg></button>
+                    <button class="icon-btn" style="border:2px solid var(--outline-variant);width:34px;height:34px;" onclick="shiftHero(1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-wrap">
+            <div class="hero" id="heroPublic" onclick="openNoticeById(heroOrder[heroIndex])"></div>
+            <div class="hero-dots" id="heroDotsPublic"></div>
+        </div>
+
+        <div class="section-pad" style="margin-top:26px;">
+            <div class="row-between">
+                <h2 class="headline-sm">Recent Notices</h2>
+                <span style="font-size:12px;color:var(--on-surface-variant);">Public View</span>
+            </div>
+        </div>
+        <div class="notice-list" id="publicNoticeList" style="margin-top:14px;"></div>
+        <div style="height:20px;"></div>
+    </section>
+
+    <section class="view" id="view-contact">
+        <div class="topbar">
+            <button class="hamburger" onclick="toggleSidebar()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+            </button>
+            <div class="topbar-title">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92V19a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 3 5.18 2 2 0 0 1 5 3h2.09a2 2 0 0 1 2 1.72l.32 2.23a2 2 0 0 1-.57 1.76L7.8 9.75a16 16 0 0 0 6.45 6.45l1.04-1.04a2 2 0 0 1 1.76-.57l2.23.32A2 2 0 0 1 22 16.92z"/></svg>
+                Contact Us
+            </div>
+            <div class="topbar-icons">
+                <button class="icon-btn" onclick="switchTab('view-public')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                </button>
+            </div>
+        </div>
+        <div class="section-pad">
+            <h1 class="headline-lg">Department Contact</h1>
+            <p class="subhead">Reach the Computer Science department for notice, result, admission, or portal support.</p>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-panel">
+                <h3>Computer Science Department</h3>
+                <div class="contact-line"><strong>Office:</strong> Department Secretariat, Federal Polytechnic Idah</div>
+                <div class="contact-line"><strong>Email:</strong> csnotice@fedpolyidah.edu.ng</div>
+                <div class="contact-line"><strong>Phone:</strong> +234 800 000 0000</div>
+                <div class="contact-line"><strong>Hours:</strong> Monday - Friday, 8:00 AM - 4:00 PM</div>
+            </div>
+            <form class="contact-panel" onsubmit="sendContactMessage(event)">
+                <h3>Send a Message</h3>
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" id="contactName" required>
+                </div>
+                <div class="form-group">
+                    <label>Email or Phone</label>
+                    <input type="text" id="contactReply" required>
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea id="contactMessage" required placeholder="Write your message..."></textarea>
+                </div>
+                <button class="btn btn-primary" type="submit" style="width:100%;">Send Message</button>
+            </form>
+        </div>
+        <div style="height:20px;"></div>
+    </section>
+
+    <section class="view" id="view-parent">
+        <div class="topbar">
+            <button class="hamburger" onclick="toggleSidebar()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+            </button>
+            <div class="topbar-title">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                Parent Dashboard
+            </div>
+            <div class="topbar-icons">
+                <button class="icon-btn" onclick="showToast('Parent result view')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M9 11h3"/></svg>
+                </button>
+            </div>
+        </div>
+        <div class="section-pad" style="background:var(--surface-container);border-radius:var(--r-lg);margin:16px var(--gutter-mobile);padding:20px;">
+            <h2 style="font-size:18px;font-weight:700;color:var(--primary);margin-bottom:4px;">Welcome, <span id="parentName">Parent</span></h2>
+            <p style="font-size:14px;color:var(--on-surface-variant);">Monitor your child result notices and academic updates from the department.</p>
+        </div>
+        <div class="parent-summary">
+            <div class="parent-child-card">
+                <img src="assets/images/image.png" alt="Child avatar" id="parentChildAvatar">
+                <div>
+                    <h3 id="parentChildName">Okama</h3>
+                    <p id="parentChildMeta">ND2 · CS/24/0187</p>
+                </div>
+            </div>
+            <div class="analytics-card">
+                <div class="an-value" id="parentResultCount">0</div>
+                <div class="an-label">Result Posts</div>
+            </div>
+        </div>
+        <div class="section-pad" style="margin-top:22px;">
+            <div class="row-between">
+                <h2 class="headline-sm">Child Result Notices</h2>
+                <button class="view-all" onclick="switchTab('view-contact')">Contact Department</button>
+            </div>
+        </div>
+        <div class="notice-list" id="parentResultList" style="margin-top:14px;"></div>
+        <div style="height:20px;"></div>
+    </section>
+
+    <section class="view" id="view-student">
+        <div class="topbar">
+            <button class="hamburger" onclick="toggleSidebar()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+            </button>
+            <div class="topbar-title">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                Student Dashboard
+            </div>
+            <div class="topbar-icons">
+                <button class="icon-btn" onclick="showToast('Welcome back, Student!')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="section-pad" style="background:var(--surface-container);border-radius:var(--r-lg);margin:16px var(--gutter-mobile);padding:20px;">
+            <h2 style="font-size:18px;font-weight:700;color:var(--primary);margin-bottom:4px;">👋 Welcome, <span id="studentName">Student</span></h2>
+            <p style="font-size:14px;color:var(--on-surface-variant);">Your personalized dashboard for department notices and events.</p>
+        </div>
+
+        <div class="section-pad">
+            <div class="row-between" style="margin-top:6px;">
+                <h2 class="headline-sm" style="font-size:20px;font-weight:800;color:var(--primary);">Latest Announcements</h2>
+                <div style="display:flex;gap:6px;">
+                    <button class="icon-btn" style="border:2px solid var(--outline-variant);width:34px;height:34px;" onclick="shiftHero(-1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg></button>
+                    <button class="icon-btn" style="border:2px solid var(--outline-variant);width:34px;height:34px;" onclick="shiftHero(1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-wrap">
+            <div class="hero" id="heroStudent" onclick="openNoticeById(heroOrder[heroIndex])"></div>
+            <div class="hero-dots" id="heroDotsStudent"></div>
+        </div>
+
+        <div class="section-pad" style="margin-top:26px;">
+            <div class="row-between">
+                <h2 class="headline-sm">Recent Notices</h2>
+                <button class="view-all" onclick="switchTab('view-student-browse')">View All <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg></button>
+            </div>
+        </div>
+        <div class="notice-list" id="studentNoticeList" style="margin-top:14px;"></div>
+        <div style="height:20px;"></div>
+    </section>
+ 
+    <section class="view" id="view-student-browse">
+        <div class="topbar">
+            <button class="hamburger" onclick="toggleSidebar()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+            </button>
+            <div class="topbar-title">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                Browse Notices
+            </div>
+            <div class="topbar-icons">
+                <button class="icon-btn" onclick="clearStudentSearch()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+        </div>
+        <div class="section-pad">
+            <h1 class="headline-lg">Browse Categories</h1>
+            <p class="subhead">Find important updates across the Computer Science department.</p>
+        </div>
+        <div class="search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input id="studentSearchInput" placeholder="Search notices or topics..." oninput="onStudentSearch(this.value)">
+        </div>
+        <div class="category-grid" id="studentCategoryGrid"></div>
+        <div id="studentSearchResultsWrap" style="display:none;margin-top:22px;">
+            <div class="section-pad row-between" style="margin-bottom:14px;">
+                <h2 class="headline-sm" id="studentResultsLabel">Results</h2>
+                <button class="view-all" onclick="clearStudentSearch()">Clear</button>
+            </div>
+            <div class="notice-list" id="studentSearchResults"></div>
+        </div>
+        <div style="height:20px;"></div>
+    </section>
+    <section class="view" id="view-student-events">
+        <div class="topbar">
+            <button class="hamburger" onclick="toggleSidebar()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+            </button>
+            <div class="topbar-title">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                Events Calendar
+            </div>
+            <div class="topbar-icons">
+                <button class="icon-btn" onclick="showToast('Calendar synced')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 1-9 9m9-9a9 9 0 0 0-9-9m9 9H3m9 9a9 9 0 0 1-9-9m9 9c1.66 0 3-4.03 3-9s-1.34-9-3-9m0 18c-1.66 0-3-4.03-3-9s1.34-9 3-9"/></svg>
+                </button>
+            </div>
+        </div>
+        <div class="section-pad">
+            <div class="row-between" style="margin-top:16px;">
+                <div>
+                    <h1 style="font-size:24px;font-weight:800;color:var(--primary);margin:0 0 2px;" id="studentCalMonthLabel"></h1>
+                    <p style="margin:0;font-size:13px;color:var(--on-surface-variant);">Academic Calendar — Semester 1</p>
+                </div>
+                <div class="month-nav">
+                    <button onclick="shiftStudentMonth(-1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg></button>
+                    <button onclick="shiftStudentMonth(1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg></button>
+                </div>
+            </div>
+        </div>
+        <div class="calendar-card">
+            <div class="cal-grid" id="studentCalDow"></div>
+            <div class="cal-grid" id="studentCalGrid" style="margin-top:4px;"></div>
+        </div>
+        <div class="section-pad">
+            <div class="row-between" style="margin-bottom:14px;">
+                <h2 class="headline-sm">Upcoming Events</h2>
+                <span class="active-badge" id="studentActiveCount">0 Active</span>
+            </div>
+        </div>
+        <div id="studentEventList"></div>
+        <div style="height:20px;"></div>
+    </section>
+
+    <section class="view" id="view-student-profile">
+        <div class="topbar">
+            <button class="hamburger" onclick="toggleSidebar()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+            </button>
+            <div class="topbar-title">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                My Profile
+            </div>
+            <div class="topbar-icons">
+                <button class="icon-btn" onclick="openEditProfileModal()" title="Edit Profile">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                </button>
+            </div>
+        </div>
+        <div class="profile-hero">
+            <img src="assets/images/image.png" alt="avatar" id="studentProfileAvatar">
+            <h2 id="studentProfileName">Okama</h2>
+            <p id="studentProfileId">ND2 · CS/24/0187</p>
+        </div>
+        <div class="stat-row">
+            <div class="stat-box"><div class="num" id="studentStatSaved">0</div><div class="lbl">Saved</div></div>
+            <div class="stat-box"><div class="num" id="studentStatNotices">12</div><div class="lbl">Notices</div></div>
+            <div class="stat-box"><div class="num" id="studentStatUrgent">3</div><div class="lbl">Urgent</div></div>
+        </div>
+        <div style="padding:0 var(--gutter-mobile);margin-bottom:16px;">
+            <div style="background:var(--surface-container-lowest);border:2px solid var(--outline-variant);border-radius:var(--r-lg);padding:16px;">
+                <h3 style="font-size:15px;font-weight:700;color:var(--primary);margin-bottom:12px;">📋 Personal Information</h3>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;">
+                    <div><strong>Full Name:</strong> <span id="profileFullName">Okama</span></div>
+                    <div><strong>Reg Number:</strong> <span id="profileRegNumber">CS/24/0187</span></div>
+                    <div><strong>Department:</strong> <span id="profileDepartment">Computer Science</span></div>
+                    <div><strong>Course:</strong> <span id="profileCourse">ND Computer Science</span></div>
+                </div>
+                <button class="btn btn-outline" style="width:100%;margin-top:12px;padding:8px;" onclick="openEditProfileModal()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                    Edit Profile
+                </button>
+            </div>
+        </div>
+
+        <div class="profile-list">
+            <div class="profile-item" onclick="openStudentSaved()">
+                <div class="pi-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div>
+                <span>Saved Notices</span>
+                <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+            </div>
+            <div class="profile-item" onclick="openEditProfileModal()">
+                <div class="pi-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+                <span>Edit Personal Information</span>
+                <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+            </div>
+            <div class="profile-item" onclick="showToast('Notification settings coming soon')">
+                <div class="pi-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+                <span>Notification Settings</span>
+                <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+            </div>
+            <div class="profile-item" onclick="showToast('Help & support resources')">
+                <div class="pi-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 2-3 4"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+                <span>Help & Support</span>
+                <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+            </div>
+        </div>
+        <div style="height:20px;"></div>
+    </section>
+
+    <section class="view" id="view-staff">
+        <div class="topbar">
+            <button class="hamburger" onclick="toggleSidebar()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+            </button>
+            <div class="topbar-title">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                Staff Dashboard
+            </div>
+            <div class="topbar-icons">
+                <button class="icon-btn" onclick="showToast('Welcome back, Staff!')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="section-pad" style="background:var(--surface-container);border-radius:var(--r-lg);margin:16px var(--gutter-mobile);padding:20px;">
+            <h2 style="font-size:18px;font-weight:700;color:var(--primary);margin-bottom:4px;">👋 Welcome, <span id="staffName">Staff</span></h2>
+            <p style="font-size:14px;color:var(--on-surface-variant);">Manage departmental notices, events, and announcements.</p>
+        </div>
+
+        <div class="analytics-grid">
+            <div class="analytics-card">
+                <div class="an-value" id="staffTotalNotices">8</div>
+                <div class="an-label">Total Notices</div>
+            </div>
+            <div class="analytics-card">
+                <div class="an-value" id="staffActiveEvents">4</div>
+                <div class="an-label">Active Events</div>
+            </div>
+            <div class="analytics-card">
+                <div class="an-value" id="staffUrgentCount">3</div>
+                <div class="an-label">Urgent Items</div>
+            </div>
+        </div>
+
+        <div class="staff-actions">
+            <div class="staff-action-card" onclick="openCreateNoticeModal()">
+                <div class="sac-icon">📝</div>
+                <h4>Create Notice</h4>
+                <p>Post new announcement</p>
+            </div>
+            <div class="staff-action-card" onclick="openCreateEventModal()">
+                <div class="sac-icon">📅</div>
+                <h4>Add Event</h4>
+                <p>Schedule department event</p>
+            </div>
+            <div class="staff-action-card" onclick="switchTab('view-staff-notices')">
+                <div class="sac-icon">📋</div>
+                <h4>Manage Notices</h4>
+                <p>Edit or archive posts</p>
+            </div>
+            <div class="staff-action-card" onclick="showToast('Opening reports...')">
+                <div class="sac-icon">📊</div>
+                <h4>Analytics</h4>
+                <p>View engagement stats</p>
+            </div>
+        </div>
+
+        <div class="section-pad">
+            <h2 class="headline-sm" style="margin-bottom:14px;">Recent Activity</h2>
+        </div>
+        <div class="notice-list" id="staffRecentActivity"></div>
+        <div style="height:20px;"></div>
+    </section>
+ 
+    <section class="view" id="view-staff-notices">
+        <div class="topbar">
+            <button class="hamburger" onclick="toggleSidebar()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+            </button>
+            <div class="topbar-title">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                Manage Notices
+            </div>
+            <div class="topbar-icons">
+                <button class="icon-btn" onclick="openCreateNoticeModal()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+            </div>
+        </div>
+        <div class="section-pad">
+            <h1 class="headline-lg">All Notices</h1>
+            <p class="subhead">Create, edit, or archive departmental notices.</p>
+        </div>
+        <div class="notice-list" id="staffNoticeList"></div>
+        <div style="height:20px;"></div>
+    </section>
+
+    <section class="view" id="view-staff-events">
+        <div class="topbar">
+            <button class="hamburger" onclick="toggleSidebar()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+            </button>
+            <div class="topbar-title">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                Manage Events
+            </div>
+            <div class="topbar-icons">
+                <button class="icon-btn" onclick="openCreateEventModal()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+            </div>
+        </div>
+        <div class="section-pad">
+            <h1 class="headline-lg">All Events</h1>
+            <p class="subhead">Create, edit, or remove department events.</p>
+        </div>
+        <div id="staffEventList"></div>
+        <div style="height:20px;"></div>
+    </section>
+ 
+    <section class="view" id="view-detail">
+        <div class="topbar">
+            <button class="hamburger" onclick="toggleSidebar()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+            </button>
+            <button class="icon-btn" onclick="goto(returnView)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+            <div class="topbar-detail-title">Notice Details</div>
+            <div class="topbar-icons">
+                <button class="icon-btn" onclick="shareCurrentNotice()"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+                <button class="icon-btn" id="bookmarkBtn" onclick="toggleBookmark()"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+            </div>
+        </div>
+        <div id="detailContent"></div>
+    </section>
+</div>
+<div class="modal-overlay" id="createNoticeModal">
+    <div class="modal">
+        <h2>📝 Create Notice / News</h2>
+        <form id="createNoticeForm" onsubmit="createNotice(event)">
+            <div class="form-group">
+                <label>Title</label>
+                <input type="text" id="noticeTitle" placeholder="Enter notice or news title" required>
+            </div>
+            <div class="form-group">
+                <label>Category</label>
+                <select id="noticeCategory" required>
+                    <option value="exams">Exams</option>
+                    <option value="results">Results</option>
+                    <option value="admission">Admission</option>
+                    <option value="union">Student Union</option>
+                    <option value="seminars">Seminars</option>
+                    <option value="general">General</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Tag</label>
+                <select id="noticeTag" required>
+                    <option value="EXAM SCHEDULE">Exam Schedule</option>
+                    <option value="GENERAL">General</option>
+                    <option value="EVENT">Event</option>
+                    <option value="URGENT">Urgent</option>
+                    <option value="HOLIDAY">Holiday</option>
+                    <option value="ACADEMIC">Academic</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Short Summary</label>
+                <input type="text" id="noticeExcerpt" placeholder="Brief summary shown on dashboards">
+            </div>
+            <div class="form-group">
+                <label>Content</label>
+                <textarea id="noticeContent" placeholder="Write the full notice content. Use a new line for each paragraph." required></textarea>
+            </div>
+            <div class="form-group">
+                <label>Notice Picture</label>
+                <input type="file" id="noticeImage" accept="image/*" onchange="previewNoticeImage(this)">
+                <div class="image-upload-preview" id="noticeImagePreviewWrap" style="display:none;">
+                    <img id="noticeImagePreview" alt="Notice image preview">
+                    <button type="button" onclick="clearNoticeImage()">Remove picture</button>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Location</label>
+                <input type="text" id="noticeLocation" placeholder="Venue or location">
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel" onclick="closeModal('createNoticeModal')">Cancel</button>
+                <button type="submit" class="btn btn-primary">Publish Notice</button>
+            </div>
+        </form>
+    </div>
+</div>
+<div class="modal-overlay" id="createEventModal">
+    <div class="modal">
+        <h2>📅 Add New Event</h2>
+        <form id="createEventForm" onsubmit="createEvent(event)">
+            <div class="form-group">
+                <label>Event Title</label>
+                <input type="text" id="eventTitle" placeholder="Enter event title" required>
+            </div>
+            <div class="form-group">
+                <label>Category</label>
+                <select id="eventCategory" required>
+                    <option value="general">General</option>
+                    <option value="seminars">Seminars</option>
+                    <option value="exams">Exams</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Day</label>
+                <input type="number" id="eventDay" placeholder="Day (1-31)" min="1" max="31" required>
+            </div>
+            <div class="form-group">
+                <label>Month</label>
+                <input type="number" id="eventMonth" placeholder="Month (1-12)" min="1" max="12" required>
+            </div>
+            <div class="form-group">
+                <label>Year</label>
+                <input type="number" id="eventYear" placeholder="Year" required>
+            </div>
+            <div class="form-group">
+                <label>Time</label>
+                <input type="text" id="eventTime" placeholder="e.g., 10:00 AM - 12:00 PM" required>
+            </div>
+            <div class="form-group">
+                <label>Location</label>
+                <input type="text" id="eventLocation" placeholder="Venue" required>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel" onclick="closeModal('createEventModal')">Cancel</button>
+                <button type="submit" class="btn btn-success">Add Event</button>
+            </div>
+        </form>
+    </div>
+</div>
+ 
+<div class="modal-overlay" id="editProfileModal">
+    <div class="modal">
+        <h2>✏️ Edit Profile</h2>
+        <form id="editProfileForm" onsubmit="saveProfile(event)">
+            <div class="profile-edit-avatar">
+                <img src="assets/images/image.png" alt="Avatar" id="editProfileAvatar">
+                <div class="avatar-actions">
+                    <button type="button" onclick="changeAvatar('male')">👨 Male</button>
+                    <button type="button" onclick="changeAvatar('female')">👩 Female</button>
+                    <button type="button" onclick="changeAvatar('random')">🎲 Random</button>
+                </div>
+            </div>
+
+            <div class="profile-edit-grid">
+                <div class="form-group full-width">
+                    <label>Full Name</label>
+                    <input type="text" id="editFullName" placeholder="Enter your full name" required value="Okama">
+                </div>
+                <div class="form-group full-width">
+                    <label>Registration Number</label>
+                    <input type="text" id="editRegNumber" placeholder="Enter your registration number" required value="CS/24/0187">
+                </div>
+                <div class="form-group full-width">
+                    <label>Department</label>
+                    <select id="editDepartment" required>
+                        <option value="Computer Science" selected>Computer Science</option>
+                        <option value="Information Technology">Information Technology</option>
+                        <option value="Software Engineering">Software Engineering</option>
+                        <option value="Data Science">Data Science</option>
+                        <option value="Cyber Security">Cyber Security</option>
+                    </select>
+                </div>
+                <div class="form-group full-width">
+                    <label>Course of Study</label>
+                    <select id="editCourse" required>
+                        <option value="ND Computer Science" selected>ND1 Computer Science</option>
+                        <option value="HND Computer Science">HND1 Computer Science</option>
+                        <option value="ND Information Technology">ND2 Information Technology</option>
+                        <option value="HND Information Technology">HND2 Information Technology</option>
+                    </select>
+                </div>
+                <div class="form-group full-width">
+                    <label>Level</label>
+                    <select id="editLevel" required>
+                        <option value="ND1">ND1</option>
+                        <option value="ND2" selected>ND2</option>
+                        <option value="HND1">HND1</option>
+                        <option value="HND2">HND2</option>
+                        
+                    </select>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel" onclick="closeModal('editProfileModal')">Cancel</button>
+                <button type="submit" class="btn btn-success">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="js/data.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/profile.js"></script>
+<script src="js/notices.js"></script>
+<script src="js/events.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
